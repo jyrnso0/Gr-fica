@@ -1,0 +1,120 @@
+
+<h2 class="sr-only">Comparación de Average Best Objective por instancia: estrategia k-value vs α-value usando los datos reales del notebook</h2>
+
+<div style="padding: 1.5rem 0 1rem;">
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 1rem; text-align: center;">
+    Mejor <em>Best Obj</em> (km) obtenido en todos los parámetros evaluados · azul = k-best · gris = α-value
+  </p>
+
+  <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 1.5rem;">
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary);">
+      <span style="width: 12px; height: 12px; border-radius: 2px; background: #2563eb;"></span> k-value (mejor k)
+    </span>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary);">
+      <span style="width: 12px; height: 12px; border-radius: 2px; background: #94a3b8;"></span> α-value (mejor α)
+    </span>
+  </div>
+
+  <div style="position: relative; width: 100%; height: 360px;">
+    <canvas id="mainChart" role="img" aria-label="Gráfica de barras comparando el mejor Best Objective (km) por instancia entre estrategia k-value y α-value. Los valores son: 7-Eleven k=77.55 α=77.64; KFC k=446.50 α=446.50; BBVA k=143.99 α=140.35; COPPEL k=601.67 α=598.56; Farmacias Ahorro k=135.02 α=133.73; Helados Sultana k=83.69 α=83.42">Datos de comparación Best Obj por instancia.</canvas>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 1.5rem;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">7-Eleven</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 77.55 · α: 77.64</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">KFC</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 446.50 · α: 446.50</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">BBVA</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 143.99 · α: 140.35</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">COPPEL</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 601.67 · α: 598.56</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">Farm. Ahorro</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 135.02 · α: 133.73</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">Helados Sultana</p>
+      <p style="font-size: 13px; font-weight: 500; margin: 0; color: var(--color-text-primary);">k: 83.69 · α: 83.42</p>
+    </div>
+  </div>
+
+  <p style="font-size: 12px; color: var(--color-text-tertiary); margin: 1.5rem 0 0; text-align: center;">
+    Se tomó el mejor <em>Best Obj</em> entre todos los parámetros (k=3,5,10 y α=0.1,0.3,0.5) para cada instancia y estrategia.
+  </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = ['7-Eleven', 'KFC', 'BBVA', 'COPPEL', 'Farm. Ahorro', 'Helados'];
+const kData  = [77.55, 446.50, 143.99, 601.67, 135.02, 83.69];
+const aData  = [77.64, 446.50, 140.35, 598.56, 133.73, 83.42];
+
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const textColor = isDark ? '#c8c6be' : '#5f5e5a';
+const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+
+new Chart(document.getElementById('mainChart'), {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'k-value',
+        data: kData,
+        backgroundColor: '#2563eb',
+        borderWidth: 0,
+        borderRadius: 4,
+        barPercentage: 0.7,
+        categoryPercentage: 0.75
+      },
+      {
+        label: 'α-value',
+        data: aData,
+        backgroundColor: isDark ? '#64748b' : '#94a3b8',
+        borderWidth: 0,
+        borderRadius: 4,
+        barPercentage: 0.7,
+        categoryPercentage: 0.75
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} km`
+        }
+      },
+      datalabels: false
+    },
+    scales: {
+      x: {
+        ticks: { color: textColor, font: { size: 12 }, autoSkip: false },
+        grid: { display: false },
+        border: { display: false }
+      },
+      y: {
+        beginAtZero: false,
+        ticks: {
+          color: textColor,
+          font: { size: 11 },
+          callback: v => v + ' km'
+        },
+        grid: { color: gridColor },
+        border: { display: false }
+      }
+    }
+  }
+});
+</script>
